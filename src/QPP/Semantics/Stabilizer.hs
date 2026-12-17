@@ -38,9 +38,22 @@ evalOp = undefined
 apply :: OpT -> StateT -> StateT
 apply = undefined
 
---This one has the actual application logic
 applyOp :: QOp -> StateT -> StateT
-applyOp = undefined
+applyOp e ψ = case e of
+    Id _          -> undefined
+    Phase θ       -> undefined
+    Permute ks    -> undefined
+    R u θ         -> undefined
+    C u           -> undefined
+    DirectSum u v -> undefined
+    Compose u v   -> undefined
+    Adjoint u     -> undefined
+    Tensor u v    -> undefined
+    X             -> undefined
+    Y             -> undefined
+    Z             -> undefined
+    H             -> undefined
+    SX            -> undefined
 
 overlap :: [Bit] -> [Bit] -> Int
 overlap xs zs = length (filter (== 1) (zipWith (*) xs zs))
