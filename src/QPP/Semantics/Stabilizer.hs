@@ -8,3 +8,36 @@ module QPP.Semantics.Stabilizer where
 
 import QPP.Syntax
 import QPP.Semantics
+
+data Row = Row
+  { negative :: Bit
+  , xBits :: [Bit]
+  , zBits :: [Bit]
+  } deriving (Eq, Show)
+
+type Tableau = [Row]
+
+type StateT = Tableau
+
+data OpT = OpT { runOp :: Tableau -> Tableau }
+
+ket :: [Bit] -> Tableau
+ket = undefined
+
+evalOp :: QOp -> OpT
+evalOp = undefined
+
+apply :: OpT -> StateT -> StateT
+apply = undefined
+
+applyOp :: QOp -> StateT -> StateT
+applyOp = undefined
+
+measure1 :: (StateT, Outcomes, RNG) -> Nat -> (StateT, Outcomes, RNG)
+measure1 = undefined
+
+evalStep :: (StateT, Outcomes, RNG) -> Step -> (StateT, Outcomes, RNG)
+evalStep = undefined
+
+evalProg :: Program -> StateT -> RNG -> (StateT, Outcomes, RNG)
+evalProg = undefined
