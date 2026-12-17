@@ -38,6 +38,7 @@ evalOp = undefined
 apply :: OpT -> StateT -> StateT
 apply = undefined
 
+--This one has the actual application logic
 applyOp :: QOp -> StateT -> StateT
 applyOp = undefined
 
